@@ -1139,11 +1139,11 @@
           <div style="font-size:13px; font-weight:800; margin-bottom:6px;">Chế độ tính tiền của buổi này</div>
           <label style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; cursor:pointer; font-size:13px;">
             <input type="radio" name="newFeeMode" value="fixed" style="margin-top:3px;" />
-            <span><b>Fixed Fee</b> — mọi người đóng một mức giá cố định (Nam / Nữ)</span>
+            <span><b>Fixed Fee</b> — giá cố định (Nam / Nữ), host lời ăn lỗ chịu</span>
           </label>
           <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; font-size:13px;">
             <input type="radio" name="newFeeMode" value="profit" checked style="margin-top:3px;" />
-            <span><b>Fixed Profit</b> — host lời cố định, giá tự chia theo chi phí</span>
+            <span><b>Fixed Profit</b> — giá chia theo chi phí (Sân, Cầu, Nước)</span>
           </label>
         </div>
         <input type="checkbox" id="newSessionKeepPlayers" style="display:none;" />
@@ -1242,12 +1242,12 @@
     // CẤU HÌNH API GOOGLE APPS SCRIPT (ĐÃ GẮN SẴN LINK CỦA BẠN)
     // =========================================================================
     const DEFAULT_SHUTTLE_TYPES = [
-      { id: 'tc',  name: 'Thành Công',  tubePrice: 240000, perTube: 12 },
-      { id: 'hy',  name: 'Hải Yến S70', tubePrice: 264000, perTube: 12 },
-      { id: 'vs',  name: 'VinaStar',    tubePrice: 252000, perTube: 12 },
-      { id: 's88', name: 'Cầu 88',      tubePrice: 276000, perTube: 12 },
-      { id: 'ynx', name: 'Yonex AS-30', tubePrice: 660000, perTube: 12 }
-    ];
+  { id: 'TC77', name: 'Thành Công',  tubePrice: 300000, perTube: 12 },
+  { id: 'HY',   name: 'Hải Yến S70', tubePrice: 285000, perTube: 12 },
+  { id: 'VS',   name: 'VinaStar',    tubePrice: 310000, perTube: 12 },
+  { id: '88',   name: 'Cầu 88',      tubePrice: 300000, perTube: 12 },
+  { id: 'ynx',  name: 'Yonex AS-30', tubePrice: 660000, perTube: 12 }
+];
 
     const DEFAULT_API_URL = '';
     const CACHE_KEY = 'badminton_ghp_cache_v9_47new';
@@ -1270,27 +1270,22 @@
     const MIN_SETS_PER_PLAYER = 6;   // tối thiểu số set mỗi người trong một buổi
 
     const DEFAULT_PLAYERS = [
-      { id: 1,  name: 'Toán',             rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 2,  name: 'Hải',              rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 3,  name: 'Việt',             rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 4,  name: 'Phúc Q7',          rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 5,  name: 'Phát',             rank: 'TBY+',  gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 6,  name: 'Thiện',            rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 7,  name: 'Q Việt',           rank: 'TBY+',  gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 8,  name: 'Trường',           rank: 'TBY+',  gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 9,  name: 'Bạn Trường',       rank: 'TBY+',  gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 10, name: 'Tài',              rank: 'TBY+',  gender: 'M', playTime: '20:00', note: '20h', sets: {}, extra: 0, done: false },
-      { id: 11, name: 'Kiệt',             rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 12, name: 'Phi (Bạn Vy)',     rank: 'TBY+',  gender: 'M', playTime: '20:00', note: '20h', sets: {}, extra: 0, done: false },
-      { id: 13, name: 'Thư',              rank: 'TBY-, Y++', gender: 'F', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 14, name: 'Vy',               rank: 'TBY-, Y++', gender: 'F', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 15, name: 'Tiên (Bạn Việt)',  rank: 'TBY-, Y++', gender: 'F', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 16, name: 'Bình',             rank: 'TBY-, Y++', gender: 'F', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 17, name: 'Phát (2)',         rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 18, name: 'Thắng (bạn Bình)', rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 19, name: 'Định',             rank: 'TBY+',  gender: 'M', playTime: '20:00', note: '20h', sets: {}, extra: 0, done: false },
-      { id: 20, name: 'Nguyên',           rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false }
-    ];
+  { id: 1, name: 'Toán', rank: 'TB', gender: 'M', playTime: '19:00', note: '', sets: {}, extra: 0, done: false },
+  { id: 2, name: 'Hải', rank: 'TB', gender: 'M', playTime: '19:00', note: '', sets: {}, extra: 0, done: false },
+  { id: 3, name: 'Việt', rank: 'TB', gender: 'M', playTime: '19:00', note: '', sets: {}, extra: 0, done: false },
+  { id: 4, name: 'Phúc Q7', rank: 'TB', gender: 'M', playTime: '19:00', note: '', sets: {}, extra: 0, done: false },
+  { id: 5, name: 'Phát', rank: 'TBY+', gender: 'M', playTime: '19:00', note: '', sets: {}, extra: 0, done: false },
+  { id: 6, name: 'Thiện', rank: 'TB', gender: 'M', playTime: '19:00', note: '', sets: {}, extra: 0, done: false },
+  { id: 7, name: 'Q Việt', rank: 'TBY+', gender: 'M', playTime: '19:00', note: '', sets: {}, extra: 0, done: false },
+  { id: 8, name: 'Tài', rank: 'TBY+', gender: 'M', playTime: '20:00', note: '20h', sets: {}, extra: 0, done: false },
+  { id: 9, name: 'Kiệt', rank: 'TB', gender: 'M', playTime: '19:00', note: '', sets: {}, extra: 0, done: false },
+  { id: 10, name: 'Thư', rank: 'TBY-', gender: 'F', playTime: '19:00', note: '', sets: {}, extra: 0, done: false },
+  { id: 11, name: 'Vy', rank: 'TBY-', gender: 'F', playTime: '19:00', note: '', sets: {}, extra: 0, done: false },
+  { id: 12, name: 'Tiên', rank: 'TBY-', gender: 'F', playTime: '19:00', note: '', sets: {}, extra: 0, done: false },
+  { id: 13, name: 'Bình', rank: 'TBY-', gender: 'F', playTime: '19:00', note: '', sets: {}, extra: 0, done: false },
+  { id: 14, name: 'Đình', rank: 'TBY+', gender: 'M', playTime: '20:00', note: '', sets: {}, extra: 0, done: false },
+  { id: 15, name: 'Nguyên', rank: 'TB', gender: 'M', playTime: '19:00', note: '', sets: {}, extra: 0, done: false }
+];
 
     let apiSettings = { apiUrl: DEFAULT_API_URL, pin: '' };
 
@@ -1324,7 +1319,7 @@
         courtCount: 2,
         pricePerCourt: 240000,
         courtCost: 480000,
-        shuttleTypeId: 'hy',
+        shuttleTypeId: 'HY',
         shuttleQty: 20,
         shuttlePrice: 22000,
         shuttleTypes: JSON.parse(JSON.stringify(DEFAULT_SHUTTLE_TYPES)),
@@ -1461,6 +1456,13 @@
         const merged = { ...state.config, ...data.config };
         if (!Array.isArray(merged.shuttleTypes) || !merged.shuttleTypes.length) {
           merged.shuttleTypes = JSON.parse(JSON.stringify(DEFAULT_SHUTTLE_TYPES));
+        }
+        if (merged.shuttleListVer !== 2) {
+          const map = { tc: 'TC77', hy: 'HY', vs: 'VS', s88: '88' };
+          merged.shuttleTypes = JSON.parse(JSON.stringify(DEFAULT_SHUTTLE_TYPES));
+          merged.shuttleTypeId = map[merged.shuttleTypeId] || merged.shuttleTypeId;
+          if (!merged.shuttleTypes.some(s => s.id === merged.shuttleTypeId)) merged.shuttleTypeId = 'HY';
+          merged.shuttleListVer = 2;
         }
         if (!merged.shuttleTypeId) merged.shuttleTypeId = merged.shuttleTypes[0].id;
         if (merged.courtCount === undefined) merged.courtCount = 2;
@@ -2836,23 +2838,58 @@
       });
       state.roster.sort((a, b) => a.name.localeCompare(b.name, 'vi'));
     }
+    const ROSTER_EDITS_KEY = 'shuttlehost_roster_edits';
+    let rosterEditing = null;
+    function rosterEdits() { try { return JSON.parse(localStorage.getItem(ROSTER_EDITS_KEY)) || {}; } catch (e) { return {}; } }
+    function saveRosterEdit(key, val) {
+      const all = rosterEdits(); all[key] = val;
+      try { localStorage.setItem(ROSTER_EDITS_KEY, JSON.stringify(all)); } catch (e) { showToast('Máy này không lưu được thay đổi'); }
+      rosterEditing = null; renderRosterPicker();
+    }
+    function rosterView() {
+      const edits = rosterEdits(), seen = new Set();
+      return (state.roster || []).map(r => {
+        const key = rosterKey(r.name);
+        return { key, r: key in edits ? edits[key] : r };
+      }).filter(x => x.r && !seen.has(rosterKey(x.r.name)) && seen.add(rosterKey(x.r.name)));
+    }
     function renderRosterPicker() {
       const box = document.getElementById('rosterList');
       if (!box) return;
       const q = rosterKey(document.getElementById('rosterSearch').value);
       const inGame = new Set(state.players.map(p => rosterKey(p.name)));
-      const list = (state.roster || []).filter(r => !inGame.has(rosterKey(r.name)) && (!q || rosterKey(r.name).includes(q)));
-      box.innerHTML = list.length
-        ? list.map((r, i) => `<button type="button" class="queue-chip" style="padding:5px 9px;" onclick="addFromRoster(${(state.roster || []).indexOf(r)})">
-            <span class="${getRankObj(r.rank).cls}" style="font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:99px;">${getRankObj(r.rank).label}</span>
-            <strong style="font-size:12.5px;">${escapeHtml(r.name)}</strong>
-            <span style="font-size:11px; color:var(--text-muted);">${r.gender === 'F' ? 'Nữ' : 'Nam'} • ${escapeHtml(r.playTime)}</span>
-          </button>`).join('')
-        : `<span style="font-size:12.5px; color:var(--text-muted);">${(state.roster || []).length ? 'Không còn ai để thêm.' : 'Chưa có danh sách cũ. Hãy nhập người mới bên dưới.'}</span>`;
+      const list = rosterView().filter(x => !inGame.has(rosterKey(x.r.name)) && (!q || rosterKey(x.r.name).includes(q)));
+      const opt = (v, label, cur) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${label}</option>`;
+      box.innerHTML = list.length ? list.map(({ key, r }) => {
+        const k = escapeHtml(key), rank = getRankObj(r.rank);
+        if (rosterEditing === key) return `<div style="display:flex; flex-wrap:wrap; gap:6px; width:100%;">
+          <input class="input" id="reName" value="${escapeHtml(r.name)}" style="max-width:150px;">
+          <select class="select" id="reRank" style="width:auto;">${RANKS.map(x => opt(x.id, x.label, rank.id)).join('')}</select>
+          <select class="select" id="reGender" style="width:auto;">${opt('M', 'Nam', r.gender)}${opt('F', 'Nữ', r.gender)}</select>
+          <button type="button" class="btn btn-sm" data-k="${k}" onclick="commitRosterEdit(this.dataset.k)">Lưu</button>
+          <button type="button" class="btn btn-sm" onclick="rosterEditing=null; renderRosterPicker()">Hủy</button></div>`;
+        return `<div style="display:inline-flex; gap:2px;">
+          <button type="button" class="queue-chip" style="padding:5px 9px;" data-k="${k}" onclick="addFromRoster(this.dataset.k)">
+            <span class="${rank.cls}" style="font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:99px;">${rank.label}</span>
+            <strong style="font-size:12.5px;">${escapeHtml(r.name)}</strong></button>
+          <button type="button" class="qr-mini-btn" data-k="${k}" aria-label="Sửa" onclick="rosterEditing=this.dataset.k; renderRosterPicker()">✏️</button>
+          <button type="button" class="qr-mini-btn" data-k="${k}" aria-label="Xóa" onclick="removeFromRoster(this.dataset.k)">✕</button></div>`;
+      }).join('') : `<span style="font-size:12.5px; color:var(--text-muted);">Không còn ai để thêm.</span>`;
     }
-    function addFromRoster(idx) {
-      const r = (state.roster || [])[idx];
-      if (!r) return;
+    function commitRosterEdit(key) {
+      const x = rosterView().find(v => v.key === key);
+      const name = document.getElementById('reName').value.trim();
+      if (!x || !name) return;
+      saveRosterEdit(key, { name, rank: document.getElementById('reRank').value, gender: document.getElementById('reGender').value, playTime: x.r.playTime || '19:00' });
+    }
+    function removeFromRoster(key) {
+      const x = rosterView().find(v => v.key === key);
+      if (x && confirm(`Xóa ${x.r.name} khỏi danh sách cũ?`)) saveRosterEdit(key, null);
+    }
+    function addFromRoster(key) {
+      const x = rosterView().find(v => v.key === key);
+      if (!x) return;
+      const r = x.r;
       if (state.players.some(p => rosterKey(p.name) === rosterKey(r.name))) return;
       state.players.push({ id: state.nextId++, name: r.name, rank: r.rank || 'TB', gender: r.gender || 'M', playTime: r.playTime || '19:00', note: '', sets: {}, extra: 0, done: false });
       scheduleSave(); renderAll(); renderRosterPicker();
