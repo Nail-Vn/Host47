@@ -2763,7 +2763,7 @@
     function adjustRevive(playerId, d) {
       const p = state.players.find(x => x.id === playerId);
       if (!p) return;
-      p.revive = Math.max(0, (Number(p.revive) || 0) + d);
+      p.revive = (Number(p.revive) || 0) + d;
       scheduleSave(); renderAll();
     }
     function toggleSet(playerId, setNum) {
