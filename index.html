@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Cầu Lông Host" />
   <link rel="icon" href="logo.webp" type="image/webp" />
-  <title>Badminton Host Pro — Quản lý Set, Xếp Sân & Tính Tiền</title>
+  <title>ShuttleHost — Quản lý Set, Xếp Sân & Tính Tiền</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -520,6 +520,10 @@
       .col-rank { left: 0; width: 60px; min-width: 60px; max-width: 60px; }
       .col-name { left: 60px; min-width: 0; }
     }
+  .rank-TBm { background-color: #2f6f4e; color: #fff; }
+    .rank-TBYp { background-color: #e4d1f0; color: #4c1d95; }
+    .rank-TBYm { background-color: #f5f3ff; color: #6d28d9; border-color: var(--violet-bd); }
+    .rank-Ypp { background-color: #c9e0f5; color: #1e4e8c; }
   </style>
 </head>
 <body class="app-locked">
@@ -528,7 +532,7 @@
   <div class="lock-screen" id="appLockScreen">
     <div class="lock-card">
       <img class="lock-logo-img" src="logo.webp" alt="47 Badminton" />
-      <h2 style="margin:0 0 4px; font-size:19px; font-weight:800; color:var(--text);">Badminton Host Pro</h2>
+      <h2 style="margin:0 0 4px; font-size:19px; font-weight:800; color:var(--text);">ShuttleHost</h2>
       <p style="margin:0; font-size:12.5px; color:var(--text-muted);">Nhập mật khẩu Host để mở ứng dụng</p>
       <input type="password" inputmode="numeric" maxlength="8" class="lock-pin-input tabular" id="appLockInput" placeholder="••••" autocomplete="off" onkeydown="if(event.key==='Enter') unlockApp()" />
       <div id="appLockError" style="color:var(--danger); font-size:12.5px; font-weight:700; min-height:18px; margin-bottom:10px;"></div>
@@ -543,7 +547,7 @@
         <button type="button" class="btn btn-ghost-light btn-sm side-toggle" onclick="toggleSidebar()" title="Ẩn/hiện danh mục" aria-label="Ẩn/hiện danh mục"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="9" y1="4" x2="9" y2="20"/></svg></button>
         <img class="brand-logo" src="logo.webp" alt="47 Badminton" role="button" tabindex="0" title="Về trang chủ" onclick="goHome()" onkeydown="if(event.key==='Enter')goHome()" />
         <div>
-          <h1>Badminton Host Pro</h1>
+          <h1>ShuttleHost</h1>
         </div>
       </div>
 
@@ -558,39 +562,34 @@
   <div class="side-backdrop" onclick="toggleSidebar(true)"></div>
   <aside class="side-nav" id="sideNav" aria-label="Danh mục">
     <div class="side-group" data-g="1">
-      <button class="side-group-head" onclick="toggleSideGroup(this)"><span>1. Tổng quan</span><span class="chev">▼</span></button>
-      <div class="side-items">
+<button class="side-group-head" onclick="toggleSideGroup(this)"><span>1. Bảng Set</span><span class="chev">▼</span></button>
+<div class="side-items">
         <button class="side-item" style="--c:#ea580c; background:#fff7ed; border-color:#fdba74;" onclick="sideTool(openCreateSessionModal)"><span>📅 Tạo buổi mới</span><span style="font-size:15px; font-weight:800; color:#ea580c;">➕</span></button>
         <button class="side-item" style="--c:#2563eb" data-tab="sheet" data-key="kpi" onclick="navGo('sheet','sec-kpi',this)"><span>🏠 Tổng quan</span><span class="side-badge" id="sbPlayers">0</span></button>
-        <button class="side-item" style="--c:#dc2626" data-tab="sheet" data-key="debt" onclick="navGo('sheet','sec-kpi',this)"><span>⏳ Nợ hôm trước</span><span class="side-badge warn hidden" id="sbDebts">0</span></button>
-      </div>
-    </div>
-    <div class="side-group" data-g="2">
-      <button class="side-group-head" onclick="toggleSideGroup(this)"><span>2. Buổi chơi</span><span class="chev">▼</span></button>
-      <div class="side-items">
         <button class="side-item" style="--c:#0891b2" data-key="session" onclick="navGo('sheet','sec-session',this)"><span>📅 Buổi hiện tại</span></button>
-      </div>
-    </div>
-    <div class="side-group" data-g="3">
-      <button class="side-group-head" onclick="toggleSideGroup(this)"><span>3. Người chơi & Sân</span><span class="chev">▼</span></button>
-      <div class="side-items">
         <button class="side-item" style="--c:#2563eb" data-tab="sheet" data-key="players" onclick="navGo('sheet','sec-players',this)"><span>📋 Bảng Set người chơi</span></button>
+        <button class="side-item" style="--c:#dc2626" data-tab="sheet" data-key="debt" onclick="navGo('sheet','sec-kpi',this)"><span>⏳ Nợ hôm trước</span><span class="side-badge warn hidden" id="sbDebts">0</span></button>
+</div>
+</div>
+<div class="side-group" data-g="2">
+<button class="side-group-head" onclick="toggleSideGroup(this)"><span>2. Xếp Sân</span><span class="chev">▼</span></button>
+<div class="side-items">
         <button class="side-item" style="--c:#ea580c" data-tab="courts" data-key="courts" onclick="navGo('courts','tab-courts',this)"><span>🏟️ Xếp sân</span></button>
         <button class="side-item" style="--c:#0d9488" data-tab="courts" data-key="queue" onclick="navGo('courts','waitingQueue',this)"><span>⏳ Hàng chờ vào sân</span></button>
         <button class="side-item" style="--c:#7c3aed" data-tab="courts" data-key="history" onclick="navGo('courts','sec-history',this)"><span>📜 Lịch sử trận</span></button>
-      </div>
-    </div>
-    <div class="side-group" data-g="4">
-      <button class="side-group-head" onclick="toggleSideGroup(this)"><span>4. Tiền & Thu</span><span class="chev">▼</span></button>
-      <div class="side-items">
-        <button class="side-item" style="--c:#475569" data-tab="sheet" data-key="profit" onclick="goSecret(null, this)"><span id="sideSecretLabel">⚙️ Fixed Profit</span></button>
-        <button class="side-item" style="--c:#16a34a" data-tab="sheet" data-key="pricing" onclick="navGo('sheet','sec-pricing',this)"><span>🧮 Tính tiền sân + cầu</span></button>
+</div>
+</div>
+<div class="side-group" data-g="3">
+<button class="side-group-head" onclick="toggleSideGroup(this)"><span>3. Bill & QR</span><span class="chev">▼</span></button>
+<div class="side-items">
+        <button class="side-item" style="--c:#16a34a" data-tab="bill" data-key="pricing" onclick="navGo('bill','sec-pricing',this)"><span>🧮 Tính tiền sân + cầu</span></button>
+        <button class="side-item" style="--c:#475569" data-tab="bill" data-key="profit" onclick="goSecret(null, this)"><span id="sideSecretLabel">⚙️ Fixed Profit</span></button>
         <button class="side-item" style="--c:#0369a1" data-tab="bill" data-key="qr" onclick="navGo('bill','sec-reconcile',this)"><span>📱 QR Nam / Nữ & đối soát</span></button>
         <button class="side-item" style="--c:#be185d" data-tab="bill" data-key="zalo" onclick="navGo('bill','sec-zalo',this)"><span>💬 Tin nhắn Zalo & STK</span></button>
-      </div>
-    </div>
-    <div class="side-group" data-g="5">
-      <button class="side-group-head" onclick="toggleSideGroup(this)"><span>5. Công cụ</span><span class="chev">▼</span></button>
+</div>
+</div>
+<div class="side-group" data-g="5">
+      <button class="side-group-head" onclick="toggleSideGroup(this)"><span>4. Công cụ</span><span class="chev">▼</span></button>
       <div class="side-items">
         <button class="side-item" style="--c:#475569" onclick="sideTool(openApiSettingsModal)"><span>⚙️ Cài đặt</span></button>
         <button class="side-item" style="--c:#0284c7" onclick="sideTool(() => fetchFromSheet(true))"><span>🔄 Tải lại từ Sheet</span></button>
@@ -646,7 +645,89 @@
 
     <!-- ==================== TAB 1: BẢNG SET & TIỀN ==================== -->
     <div id="tab-sheet">
-      <section class="card accent-aqua" id="sec-pricing">
+      <section class="card" id="sec-players">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button class="btn btn-primary btn-sm" onclick="openAddPlayerModal()" title="Thêm người vào danh sách (chọn từ danh sách cũ hoặc nhập mới)">➕ Thêm người</button>
+            <div class="search-box">
+              <input type="text" class="input" id="searchInput" placeholder="Tìm tên..." autocomplete="off" value="" oninput="renderTable()" />
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <button class="sort-chip" data-sort="rank" onclick="setSort('rank')">🏆 Rank <span id="sortArrow_rank"></span></button>
+            <button class="sort-chip" data-sort="sets" onclick="setSort('sets')">🏸 Set <span id="sortArrow_sets"></span></button>
+            <button class="sort-chip" data-sort="unpaid" onclick="setSort('unpaid')">💸 Chưa đóng</button>
+            <button class="btn btn-sm" onclick="addSetColumn()" title="Thêm 1 cột Set">➕ Set</button>
+            <button class="btn btn-sm btn-danger-soft" onclick="removeSetColumn()" title="Xóa cột Set cuối cùng">➖ Set</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="sheet">
+            <thead id="sheetHead"></thead>
+            <tbody id="sheetBody"></tbody>
+            <tfoot id="sheetFoot"></tfoot>
+          </table>
+        </div>
+
+        <div style="padding:10px 14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:#fafdfb; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
+          <div>💡 Ghi chú: mỗi lần <strong>xếp sân xong</strong> thì sẽ tự động cập nhật số set cho từng người chơi.</div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-xs" id="btnFinishDay" onclick="finishCurrentDay()" style="background:#15803d; border-color:#166534; color:#ffffff; font-weight:800;">✅ Đã xong buổi (Cập nhật Sheet)</button>
+            <button class="btn btn-xs" onclick="forceSaveNow()">💾 Lưu Sheet ngay</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: XẾP SÂN ==================== -->
+    <div id="tab-courts" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏟️ Điều phối Sân trực tiếp</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select class="select" id="currentCourtTime" style="width:auto; padding:5px 8px;" onchange="renderAll()">
+              <option value="19:00">Giờ sân: 19:00</option>
+              <option value="19:30">Giờ sân: 19:30</option>
+              <option value="20:00" selected>Giờ sân: 20:00</option>
+              <option value="21:00">Giờ sân: 21:00</option>
+            </select>
+            <select class="select btn-primary" id="addCourtSelect" style="width:auto; padding:5px 8px; font-weight:700; background:#1456f0; color:#fff; border-color:#1d4ed8;" onchange="addCourtByNumber(this.value); this.value=''"></select>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="courtWarn"></div>
+          <div class="courts-grid" id="courtsContainer"></div>
+          <div style="border-top:1px solid var(--border); padding-top:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+              <strong style="font-size:14px;">⏳ Hàng chờ vào sân</strong>
+              <div style="display:flex; gap:6px;">
+                <button class="sort-chip active" id="qSortSets" onclick="setQueueSort('sets')">Ít Set nhất</button>
+                <button class="sort-chip" id="qSortRank" onclick="setQueueSort('rank')">Theo Rank</button>
+                <button class="sort-chip" id="qSortTime" onclick="setQueueSort('time')">Theo Giờ</button>
+              </div>
+            </div>
+            <div class="queue-grid" id="waitingQueue"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="sec-history">
+        <div class="card-header">
+          <div class="card-title">📜 Lịch sử trận đấu</div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="kpi-sub" id="matchHistoryCount">0 trận</span>
+            <button class="btn btn-sm btn-primary" onclick="openMatchModal(null)">➕ Thêm trận</button>
+          </div>
+        </div>
+        <div class="card-body" id="matchHistoryList"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: BILL & VIETQR ==================== -->
+    <div id="tab-bill" class="hidden">
+<section class="card accent-aqua" id="sec-pricing">
         <div class="card-header">
           <div class="card-title">⚙️ Tính tiền buổi chơi (Sân + Cầu)</div>
           <div style="display:flex; gap:7px; align-items:center; flex-wrap:wrap;">
@@ -795,89 +876,7 @@
         </div>
       </section>
 
-      <section class="card" id="sec-players">
-        <div class="toolbar">
-          <div class="toolbar-group">
-            <button class="btn btn-primary btn-sm" onclick="openAddPlayerModal()" title="Thêm người vào danh sách (chọn từ danh sách cũ hoặc nhập mới)">➕ Thêm người</button>
-            <div class="search-box">
-              <input type="text" class="input" id="searchInput" placeholder="Tìm tên..." autocomplete="off" value="" oninput="renderTable()" />
-            </div>
-          </div>
-
-          <div class="toolbar-group">
-            <button class="sort-chip" data-sort="rank" onclick="setSort('rank')">🏆 Rank <span id="sortArrow_rank"></span></button>
-            <button class="sort-chip" data-sort="sets" onclick="setSort('sets')">🏸 Set <span id="sortArrow_sets"></span></button>
-            <button class="sort-chip" data-sort="unpaid" onclick="setSort('unpaid')">💸 Chưa đóng</button>
-            <button class="btn btn-sm" onclick="addSetColumn()" title="Thêm 1 cột Set">➕ Set</button>
-            <button class="btn btn-sm btn-danger-soft" onclick="removeSetColumn()" title="Xóa cột Set cuối cùng">➖ Set</button>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="sheet">
-            <thead id="sheetHead"></thead>
-            <tbody id="sheetBody"></tbody>
-            <tfoot id="sheetFoot"></tfoot>
-          </table>
-        </div>
-
-        <div style="padding:10px 14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:#fafdfb; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
-          <div>💡 Ghi chú: mỗi lần <strong>xếp sân xong</strong> thì sẽ tự động cập nhật số set cho từng người chơi.</div>
-          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-            <button type="button" class="btn btn-xs" id="btnFinishDay" onclick="finishCurrentDay()" style="background:#15803d; border-color:#166534; color:#ffffff; font-weight:800;">✅ Đã xong buổi (Cập nhật Sheet)</button>
-            <button class="btn btn-xs" onclick="forceSaveNow()">💾 Lưu Sheet ngay</button>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ==================== TAB 2: XẾP SÂN ==================== -->
-    <div id="tab-courts" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🏟️ Điều phối Sân trực tiếp</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <select class="select" id="currentCourtTime" style="width:auto; padding:5px 8px;" onchange="renderAll()">
-              <option value="19:00">Giờ sân: 19:00</option>
-              <option value="19:30">Giờ sân: 19:30</option>
-              <option value="20:00" selected>Giờ sân: 20:00</option>
-              <option value="21:00">Giờ sân: 21:00</option>
-            </select>
-            <select class="select btn-primary" id="addCourtSelect" style="width:auto; padding:5px 8px; font-weight:700; background:#1456f0; color:#fff; border-color:#1d4ed8;" onchange="addCourtByNumber(this.value); this.value=''"></select>
-          </div>
-        </div>
-        <div class="card-body">
-          <div id="courtWarn"></div>
-          <div class="courts-grid" id="courtsContainer"></div>
-          <div style="border-top:1px solid var(--border); padding-top:14px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-              <strong style="font-size:14px;">⏳ Hàng chờ vào sân</strong>
-              <div style="display:flex; gap:6px;">
-                <button class="sort-chip active" id="qSortSets" onclick="setQueueSort('sets')">Ít Set nhất</button>
-                <button class="sort-chip" id="qSortRank" onclick="setQueueSort('rank')">Theo Rank</button>
-                <button class="sort-chip" id="qSortTime" onclick="setQueueSort('time')">Theo Giờ</button>
-              </div>
-            </div>
-            <div class="queue-grid" id="waitingQueue"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" id="sec-history">
-        <div class="card-header">
-          <div class="card-title">📜 Lịch sử trận đấu</div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span class="kpi-sub" id="matchHistoryCount">0 trận</span>
-            <button class="btn btn-sm btn-primary" onclick="openMatchModal(null)">➕ Thêm trận</button>
-          </div>
-        </div>
-        <div class="card-body" id="matchHistoryList"></div>
-      </div>
-    </div>
-
-    <!-- ==================== TAB 3: BILL & VIETQR ==================== -->
-    <div id="tab-bill" class="hidden">
-      <div class="bill-layout">
+            <div class="bill-layout">
         <div class="card" id="sec-zalo">
           <div class="card-header">
             <div class="card-title">💬 Chốt tiền Zalo & Tài khoản VietQR</div>
@@ -939,8 +938,7 @@
           <div class="field">
             <label>Rank</label>
             <select class="select" id="newPlayerRank">
-              <option value="K">Khá (K)</option><option value="TB+">TB+</option><option value="TB" selected>TB</option>
-              <option value="TBY, TB-">TBY, TB-</option><option value="TBY-, Y++">TBY-, Y++</option><option value="Y+">Y+</option><option value="Y">Y</option>
+              <option value="TB" selected>TB</option><option value="TB-">TB-</option><option value="TBY+">TBY+</option><option value="TBY-">TBY-</option><option value="Y++">Y++</option>
             </select>
           </div>
           <div class="field">
@@ -1258,14 +1256,13 @@
     const PROFIT_PIN = '0000';
 
     const RANKS = [
-      { id: 'K',          label: 'Khá (K)',   score: 7, cls: 'rank-K' },
-      { id: 'TB+',        label: 'TB+',       score: 6, cls: 'rank-TBp' },
-      { id: 'TB',         label: 'TB',        score: 5, cls: 'rank-TB' },
-      { id: 'TBY, TB-',   label: 'TBY, TB-',  score: 4, cls: 'rank-TBY_TBm' },
-      { id: 'TBY-, Y++',  label: 'TBY-, Y++', score: 3, cls: 'rank-TBYm_Ypp' },
-      { id: 'Y+',         label: 'Y+',        score: 2, cls: 'rank-Yp' },
-      { id: 'Y',          label: 'Y',         score: 1, cls: 'rank-Y' },
+      { id: 'TB',   label: 'TB',   score: 5, cls: 'rank-TB' },
+      { id: 'TB-',  label: 'TB-',  score: 4, cls: 'rank-TBm' },
+      { id: 'TBY+', label: 'TBY+', score: 3, cls: 'rank-TBYp' },
+      { id: 'TBY-', label: 'TBY-', score: 2, cls: 'rank-TBYm' },
+      { id: 'Y++',  label: 'Y++',  score: 1, cls: 'rank-Ypp' },
     ];
+    const RANK_ALIAS = {'K':'TB','TB+':'TB','TBY, TB-':'TBY+','TBY':'TBY+','-TBY+':'TBY+','TBY-, Y++':'TBY-','Y+':'Y++','Y':'Y++'};
     const TIME_SLOTS = ['19:00', '19:30', '20:00', '20:30', '21:00'];
     const SET_LIMIT_SEC = 15 * 60;   // cảnh báo khi 1 set quá 15 phút
     const SET_CYCLE_MIN = 20;        // 10' đánh + 10' nghỉ = 20' / set
@@ -1277,21 +1274,21 @@
       { id: 2,  name: 'Hải',              rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
       { id: 3,  name: 'Việt',             rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
       { id: 4,  name: 'Phúc Q7',          rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 5,  name: 'Phát',             rank: 'TBY, TB-',  gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
+      { id: 5,  name: 'Phát',             rank: 'TBY+',  gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
       { id: 6,  name: 'Thiện',            rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 7,  name: 'Q Việt',           rank: 'TBY, TB-',  gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 8,  name: 'Trường',           rank: 'TBY, TB-',  gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 9,  name: 'Bạn Trường',       rank: 'TBY, TB-',  gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 10, name: 'Tài',              rank: 'TBY, TB-',  gender: 'M', playTime: '20:00', note: '20h', sets: {}, extra: 0, done: false },
+      { id: 7,  name: 'Q Việt',           rank: 'TBY+',  gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
+      { id: 8,  name: 'Trường',           rank: 'TBY+',  gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
+      { id: 9,  name: 'Bạn Trường',       rank: 'TBY+',  gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
+      { id: 10, name: 'Tài',              rank: 'TBY+',  gender: 'M', playTime: '20:00', note: '20h', sets: {}, extra: 0, done: false },
       { id: 11, name: 'Kiệt',             rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 12, name: 'Phi (Bạn Vy)',     rank: 'TBY, TB-',  gender: 'M', playTime: '20:00', note: '20h', sets: {}, extra: 0, done: false },
+      { id: 12, name: 'Phi (Bạn Vy)',     rank: 'TBY+',  gender: 'M', playTime: '20:00', note: '20h', sets: {}, extra: 0, done: false },
       { id: 13, name: 'Thư',              rank: 'TBY-, Y++', gender: 'F', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
       { id: 14, name: 'Vy',               rank: 'TBY-, Y++', gender: 'F', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
       { id: 15, name: 'Tiên (Bạn Việt)',  rank: 'TBY-, Y++', gender: 'F', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
       { id: 16, name: 'Bình',             rank: 'TBY-, Y++', gender: 'F', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
       { id: 17, name: 'Phát (2)',         rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
       { id: 18, name: 'Thắng (bạn Bình)', rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false },
-      { id: 19, name: 'Định',             rank: 'TBY, TB-',  gender: 'M', playTime: '20:00', note: '20h', sets: {}, extra: 0, done: false },
+      { id: 19, name: 'Định',             rank: 'TBY+',  gender: 'M', playTime: '20:00', note: '20h', sets: {}, extra: 0, done: false },
       { id: 20, name: 'Nguyên',           rank: 'TB',        gender: 'M', playTime: '19:00', note: '',    sets: {}, extra: 0, done: false }
     ];
 
@@ -1781,7 +1778,8 @@
       const bank = {
         bankCode: state.billInfo.bankCode,
         accountNo: state.billInfo.accountNo,
-        accountOwner: state.billInfo.accountOwner
+        accountOwner: state.billInfo.accountOwner,
+        revivePrice: state.billInfo.revivePrice
       };
       state.players = [];
       state.nextId = 1;
@@ -2001,7 +1999,7 @@
     // =========================================================================
     // HELPERS
     // =========================================================================
-    function getRankObj(rankId) { return RANKS.find(r => r.id === rankId) || RANKS[2]; }
+    function getRankObj(rankId) { const id = RANK_ALIAS[rankId] || rankId; return RANKS.find(r => r.id === id) || RANKS[0]; }
     function countPlayerSets(p) {
       let c = 0;
       for (let i = 1; i <= state.numSets; i++) if (p.sets && p.sets[i]) c++;
@@ -2180,7 +2178,7 @@
       updateProfitVisibility();
       renderAll();
       showToast('Unlocked: ' + feeModeLabel());
-      if (pendingFixedNav) { const pn = pendingFixedNav; pendingFixedNav = null; setTimeout(() => navGo('sheet', pn.id, pn.el), 120); }
+      if (pendingFixedNav) { const pn = pendingFixedNav; pendingFixedNav = null; setTimeout(() => navGo('bill', pn.id, pn.el), 120); }
     }
 
     function lockProfitPin() {
@@ -2270,7 +2268,7 @@
 
       state.players.forEach(p => {
         const base = billedSet.has(p.id) ? (p.gender === 'F' ? femalePrice : malePrice) : 0;
-        costs[p.id] = Math.max(0, base + (p.extra || 0) + (Number(p.revive) || 0) * REVIVE_PRICE);
+        costs[p.id] = Math.max(0, base + (p.extra || 0) + (Number(p.revive) || 0) * revivePrice());
       });
 
       let totalCollect = 0, totalPaid = 0, paidCount = 0;
@@ -2320,11 +2318,11 @@
     }
     let pendingFixedNav = null;
     function goSecret(kind, el) {
-      switchTab('sheet');
+      switchTab('bill');
       const pb0 = document.getElementById('pricingBody'); if (pb0 && pb0.classList.contains('hidden')) togglePricingBody();
       const id = isFixedMode() ? 'fixedPriceBox' : 'profitSecretBox';
       if (!profitUnlocked) { pendingFixedNav = { id, el }; toggleProfitPin(); if (window.innerWidth <= 1024) toggleSidebar(true); return; }
-      navGo('sheet', id, el);
+      navGo('bill', id, el);
     }
     function goFixedPrice(el) { goSecret('fixed', el); }
     function goHome() {
@@ -2675,7 +2673,7 @@
 
       let headHtml = `<tr><th class="col-rank">Rank</th><th class="col-name th-left">Tên người chơi</th><th>Giờ</th><th>Set</th>`;
       for (let s = 1; s <= state.numSets; s++) headHtml += `<th>S${s}</th>`;
-      headHtml += `<th>Revive (12k)</th><th>Ghi chú</th><th>Done</th><th style="width:30px;"></th></tr>`;
+      headHtml += `<th>Revive<br><input type="number" min="0" step="1000" inputmode="numeric" placeholder="giá/chai" aria-label="Giá 1 chai Revive (đ)" value="${revivePrice() || ''}" onchange="setRevivePrice(this.value)" style="width:84px; text-align:right;"></th><th>Ghi chú</th><th>Done</th><th style="width:30px;"></th></tr>`;
       document.getElementById('sheetHead').innerHTML = headHtml;
 
       const rows = getFilteredAndSortedPlayers();
@@ -2685,6 +2683,7 @@
       rows.forEach((p, idx) => {
         const setsCount = countPlayerSets(p);
         const rankObj = getRankObj(p.rank);
+        p.rank = rankObj.id;
         const courtName = getPlayerCourtName(p.id);
         const cost = pricing.costs[p.id] || 0;
 
@@ -2720,7 +2719,7 @@
           <td class="tabular">${(() => { const g = progressInfo(p); return `<span class="set-count-badge" title="${g.label}" style="background:${g.bg}; color:${g.color}; border-color:${g.color};">${setsCount}/${g.need}</span>`; })()}</td>
           ${setCells}
           <td class="tabular">
-            <div class="cost-wrap" title="Chai Revive 12.000đ / chai">
+            <div class="cost-wrap" title="Số chai Revive">
               <button class="qr-mini-btn" onclick="adjustRevive(${p.id}, -1)">−</button>
               <span style="min-width:40px; font-weight:800; font-size:13px; display:inline-flex; align-items:center; gap:2px;"><img class="rv-img" src="revive.jpg" alt="Revive" />${Number(p.revive) || 0}</span>
               <button class="qr-mini-btn" onclick="adjustRevive(${p.id}, 1)">+</button>
@@ -2754,7 +2753,11 @@
     // =========================================================================
     // PLAYER & MODAL ACTIONS
     // =========================================================================
-    const REVIVE_PRICE = 12000;
+    const revivePrice = () => Number(state.billInfo.revivePrice) || 0;
+    function setRevivePrice(v) {
+      state.billInfo.revivePrice = Math.max(0, Number(v) || 0);
+      scheduleSave(); renderAll();
+    }
     function adjustRevive(playerId, d) {
       const p = state.players.find(x => x.id === playerId);
       if (!p) return;
@@ -3221,7 +3224,7 @@
               ${m.note ? `<span style="margin-left:6px; font-size:12px; color:var(--text-muted);">(${escapeHtml(m.note)})</span>` : ''}
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <span style="font-size:12px; color:var(--text-muted);" class="tabular">⏱ ${escapeHtml(m.duration || '00:00')} • ${escapeHtml(m.finishedAt || '')}</span>
+              <span style="font-size:12px; color:var(--text-muted);" class="tabular">⏱ ${escapeHtml(m.duration || '00:00')} ${m.finishedAt ? '• Xong lúc ' + escapeHtml(m.finishedAt) : ''}</span>
               <button class="btn btn-xs" onclick="openMatchModal(${m.id})">✏️ Sửa</button>
               <button class="btn btn-xs btn-danger-soft" onclick="deleteMatchHistory(${m.id})" title="Xóa trận này">✕</button>
             </div>
