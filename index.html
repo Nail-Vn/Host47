@@ -586,6 +586,29 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script>
 document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('table-wrap'))t.classList.toggle('scrolled',t.scrollLeft>8);},true);
 </script>
+<style>
+.rank-TB{background-color:#a78bfa!important;color:#1e0b4b!important}
+.slot-box.t-rank-TB{background:#d9ccfb}
+.slot-box.t-rank-TBm{background:#c3e6d3}
+.slot-box.t-rank-TBYp{background:#fdedc4}
+.slot-box.t-rank-TBYm{background:#f8d5ea}
+.slot-box.t-rank-Ypp{background:#cde6f8}
+.rank-TBYp{background-color:#fdedc4!important;color:#713f12!important}
+.rank-TBYm{background-color:#f8d5ea!important;color:#831843!important}
+.slot-box{height:50px;padding:6px 8px;gap:1px}
+.slot-box strong{font-size:12px!important}
+.slot-box .sb-info{font-size:10.5px;color:#334155}
+.court-head strong{font-size:13px}
+.court-foot button,.nm-head button{font-size:12px!important;min-height:32px!important}
+.rank-key{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.rank-key span{font-size:11px;padding:1px 8px;border-radius:6px;color:#0f172a}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('courtsContainer');if(!c)return;
+const k=document.createElement('div');k.className='rank-key';
+k.innerHTML=[['TB','#d9ccfb'],['TB-','#c3e6d3'],['TBY+','#fdedc4'],['TBY-','#f8d5ea'],['Y++','#cde6f8']].map(([t,b])=>`<span style="background:${b}">${t}</span>`).join('');
+c.before(k);});
+</script>
 </head>
 <body class="app-locked">
 
@@ -3241,11 +3264,11 @@ document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classL
         const p = state.players.find(x => x.id === ids[i]);
         const r = p && getRankObj(p.rank);
         const face = p
-          ? `<div class="sb-top" style="justify-content:flex-start;"><span class="${r.cls}" style="font-size:10px; font-weight:700; padding:2px 6px; white-space:nowrap; flex-shrink:0; border-radius:99px;">${r.label}</span>
+          ? `<div class="sb-top" style="justify-content:flex-start;">
              <strong style="font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;">${escapeHtml(p.name)}</strong></div>
              <div class="sb-info">${countPlayerSets(p)} set</div>`
           : '+ Chọn';
-        return `<div class="slot-box nm-slot ${p ? '' : 'empty'}">${face}
+        return `<div class="slot-box nm-slot ${p ? 't-' + r.cls : 'empty'}">${face}
           <select aria-label="Trận tiếp theo, người ${i + 1}" onchange="setNext(${i}, this.value)"><option value="">+ Chọn</option>${free.map(x => `<option value="${x.id}" ${ids[i] === x.id ? 'selected' : ''}>${getRankObj(x.rank).label} • ${escapeHtml(x.name)} • ${countPlayerSets(x)} set</option>`).join('')}</select></div>`;
       };
       const card = document.querySelector('#courtsContainer .court-card');
@@ -3273,10 +3296,9 @@ document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classL
           const p = state.players.find(x => x.id === pid);
           if (!p) return '';
           const r = getRankObj(p.rank);
-          return `<div class="slot-box" onclick="selectCourtSlot(${c.id}, ${slotIdx})">
+          return `<div class="slot-box t-${r.cls}" onclick="selectCourtSlot(${c.id}, ${slotIdx})">
             <div class="sb-top">
               <strong style="font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;">${escapeHtml(p.name)}</strong>
-              <span class="${r.cls}" style="font-size:10px; font-weight:700; padding:2px 6px; white-space:nowrap; flex-shrink:0; border-radius:99px;">${r.label}</span>
             </div>
             <div class="sb-info">${countPlayerSets(p)} set • ${p.playTime}</div>
           </div>`;
